@@ -6,6 +6,9 @@
   "excluded_jurisdictions": [
     "Sitekick City"
   ],
+  "pending_new_jurisdictions": [
+    "Mountain House"
+  ],
   "expected_jurisdiction_count": 539,
   "max_out_of_compliance_share": 0.25,
   "jurisdiction_fields": {

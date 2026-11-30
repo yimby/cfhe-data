@@ -93,12 +93,19 @@ def airtable_key(name: str) -> str:
 
 
 def normalize_config(config: Mapping[str, object]) -> dict[str, object]:
-    if set(config) != CONFIG_FIELDS:
+    if set(config) - {"pending_new_jurisdictions"} != CONFIG_FIELDS:
         raise AirtableSyncConfigurationError(
             "HE compliance config keys differ from the pinned set"
         )
     if config["config_version"] != 1:
         raise AirtableSyncConfigurationError("Unsupported HE compliance config")
+    pending = config.get("pending_new_jurisdictions", [])
+    if not isinstance(pending, list) or any(
+        not isinstance(name, str) or not name.strip() for name in pending
+    ):
+        raise AirtableSyncConfigurationError(
+            "pending_new_jurisdictions must be a list of jurisdiction names"
+        )
     for group, expected in (
         ("jurisdiction_fields", JURISDICTION_FIELD_TYPES),
         ("rhna_fields", RHNA_FIELD_TYPES),
@@ -122,7 +129,7 @@ def normalize_config(config: Mapping[str, object]) -> dict[str, object]:
     source = config["source"]
     if not isinstance(source, Mapping) or {"package_id", "resource_id"} - set(source):
         raise AirtableSyncConfigurationError("source must pin package and resource")
-    return dict(config)
+    return {**config, "pending_new_jurisdictions": pending}
 
 
 # --------------------------------------------------------------------- source
@@ -365,6 +372,7 @@ def build_plan(
     values = config["compliance_values"]
     assert isinstance(values, Mapping)
     excluded = {_fold(name) for name in config["excluded_jurisdictions"]}
+    pending = {_fold(name) for name in config["pending_new_jurisdictions"]}
     current_by_jurisdiction: dict[str, list[Mapping[str, object]]] = {}
     for row in snapshot["rhna"]:
         if row["current"]:
@@ -445,7 +453,26 @@ def build_plan(
             )
 
     unmatched = sorted(set(source_rows) - matched_keys - excluded)
-    blockers.extend(f"HCD jurisdiction {key} is not in Airtable" for key in unmatched)
+    for key in unmatched:
+        source = source_rows[key]
+        if (
+            key in pending
+            and source["record_type"] == "Initial Draft"
+            and source["review_status"] == "In Review"
+            and source["reviewed_date"] is None
+            and source["compliance_status"] == "In"
+        ):
+            holds.append(
+                {
+                    "jurisdiction": source["jurisdiction"],
+                    "reason": (
+                        "Awaiting Airtable onboarding. HCD lists an initial draft "
+                        "in review with status In and no review date."
+                    ),
+                }
+            )
+        else:
+            blockers.append(f"HCD jurisdiction {key} is not in Airtable")
     if len(matched_keys) != config["expected_jurisdiction_count"]:
         blockers.append(
             f"Matched {len(matched_keys)} jurisdictions, expected "
