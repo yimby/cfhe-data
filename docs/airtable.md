@@ -44,7 +44,7 @@ The publication artifact is `data/processed/airtable_totals.json`. It declares o
 
 The source key is the normalized HCD `jurisdiction_key`. Airtable jurisdiction names are normalized only for case and the explicit `(Unincorporated)` or `(Unincorporated Areas)` suffix. The Airtable unincorporated checkbox must also agree. There is no fuzzy matching.
 
-Each of the 539 APR source jurisdictions must map to exactly one Airtable jurisdiction record and exactly one RHNA record for its declared cycle. APR totals and the quarterly series exclude `Sitekick City` and `Mountain House`. HCD's [sixth cycle RHNA progress inventory](https://data.ca.gov/dataset/6th-cycle-rhna-progress-report) does not yet include Mountain House. Review APR scope when the source adds the city. An unreviewed change in jurisdiction coverage stops publication.
+Each of the 539 APR source jurisdictions must map to exactly one Airtable jurisdiction record and exactly one RHNA record for its declared cycle. APR totals and the quarterly series exclude `Sitekick City` and `Mountain House`. HCD's [sixth cycle RHNA progress inventory](https://data.ca.gov/dataset/rhna-progress-report/resource/1e80a9cf-724c-432d-8374-e9708a6a92dc) does not yet include Mountain House. Review APR scope when the source adds the city. An unreviewed change in jurisdiction coverage stops publication.
 
 The exact base, table, and field IDs are pinned in `config/airtable_sync.json`. A schema type change stops publication before any record write.
 
