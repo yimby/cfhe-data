@@ -241,6 +241,29 @@ def test_implausible_out_share_blocks() -> None:
     assert any("plausibility" in blocker for blocker in plan["blockers"])
 
 
+def test_pending_jurisdiction_is_held_only_during_initial_review() -> None:
+    rows = _rows()
+    rows["MOUNTAIN HOUSE"] = {
+        **rows["SONORA"],
+        "jurisdiction": "MOUNTAIN HOUSE",
+        "cycle": "6th",
+        "record_type": "Initial Draft",
+        "review_status": "In Review",
+        "reviewed_date": None,
+    }
+    plan = _plan(rows=rows)
+    assert plan["apply_eligible"] is True
+    assert plan["matched_count"] == 4
+    assert plan["holds"][-1]["jurisdiction"] == "MOUNTAIN HOUSE"
+    assert plan["holds"][-1]["reason"].startswith("Awaiting Airtable onboarding.")
+    assert plan["changes"] == _plan()["changes"]
+
+    rows["MOUNTAIN HOUSE"]["reviewed_date"] = "2026-11-30"
+    plan = _plan(rows=rows)
+    assert plan["apply_eligible"] is False
+    assert "HCD jurisdiction MOUNTAIN HOUSE is not in Airtable" in plan["blockers"]
+
+
 def test_record_updates_are_conditional_on_reviewed_values() -> None:
     plan = _plan()
     updates = {update.record_id: update for update in plan_record_updates(plan, CONFIG)}
