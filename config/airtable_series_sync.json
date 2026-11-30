@@ -4,7 +4,8 @@
   "jurisdictions_table_id": "tblMHCufKHzpCWPFJ",
   "series_table_id": "tbllbEyr5hHf2dw4h",
   "excluded_jurisdictions": [
-    "Sitekick City"
+    "Sitekick City",
+    "Mountain House"
   ],
   "expected_jurisdiction_count": 539,
   "jurisdiction_fields": {

@@ -33,6 +33,7 @@ from cfhe_data.webflow import canonical_sha256
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / "config/airtable_sync.json").read_text(encoding="utf-8"))
+CONFIG["excluded_jurisdictions"] = ["Sitekick City"]
 # Keep version-one fixtures independent of the production configuration upgrade.
 CONFIG["config_version"] = 1
 for name in (*APR_DATE_FIELDS, *ENTITLEMENT_BANDS):

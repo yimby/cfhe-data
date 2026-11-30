@@ -3,9 +3,10 @@
   "base_id": "appjwA9nMuNRewKNo",
   "jurisdictions_table_id": "tblMHCufKHzpCWPFJ",
   "rhna_table_id": "tblOiiBUHLapyf25e",
-  "expected_jurisdiction_record_count": 540,
+  "expected_jurisdiction_record_count": 541,
   "excluded_jurisdictions": [
-    "Sitekick City"
+    "Sitekick City",
+    "Mountain House"
   ],
   "jurisdiction_fields": {
     "name": "fldw8G1J4UIAvd7Yv",
