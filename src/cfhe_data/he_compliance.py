@@ -93,19 +93,22 @@ def airtable_key(name: str) -> str:
 
 
 def normalize_config(config: Mapping[str, object]) -> dict[str, object]:
-    if set(config) - {"pending_new_jurisdictions"} != CONFIG_FIELDS:
+    optional_fields = {"pending_new_jurisdictions", "adopted_review_required"}
+    if set(config) - optional_fields != CONFIG_FIELDS:
         raise AirtableSyncConfigurationError(
             "HE compliance config keys differ from the pinned set"
         )
     if config["config_version"] != 1:
         raise AirtableSyncConfigurationError("Unsupported HE compliance config")
-    pending = config.get("pending_new_jurisdictions", [])
-    if not isinstance(pending, list) or any(
-        not isinstance(name, str) or not name.strip() for name in pending
-    ):
-        raise AirtableSyncConfigurationError(
-            "pending_new_jurisdictions must be a list of jurisdiction names"
-        )
+    config = dict(config)
+    for field in sorted(optional_fields):
+        names = config.setdefault(field, [])
+        if not isinstance(names, list) or any(
+            not isinstance(name, str) or not name.strip() for name in names
+        ):
+            raise AirtableSyncConfigurationError(
+                f"{field} must be a list of jurisdiction names"
+            )
     for group, expected in (
         ("jurisdiction_fields", JURISDICTION_FIELD_TYPES),
         ("rhna_fields", RHNA_FIELD_TYPES),
@@ -129,7 +132,7 @@ def normalize_config(config: Mapping[str, object]) -> dict[str, object]:
     source = config["source"]
     if not isinstance(source, Mapping) or {"package_id", "resource_id"} - set(source):
         raise AirtableSyncConfigurationError("source must pin package and resource")
-    return {**config, "pending_new_jurisdictions": pending}
+    return config
 
 
 # --------------------------------------------------------------------- source
@@ -373,14 +376,17 @@ def build_plan(
     assert isinstance(values, Mapping)
     excluded = {_fold(name) for name in config["excluded_jurisdictions"]}
     pending = {_fold(name) for name in config["pending_new_jurisdictions"]}
-    current_by_jurisdiction: dict[str, list[Mapping[str, object]]] = {}
+    adopted_review_required = {
+        _fold(name) for name in config["adopted_review_required"]
+    }
+    rows_by_jurisdiction: dict[str, list[Mapping[str, object]]] = {}
     for row in snapshot["rhna"]:
-        if row["current"]:
-            for jurisdiction_id in row["jurisdiction_ids"]:
-                current_by_jurisdiction.setdefault(jurisdiction_id, []).append(row)
+        for jurisdiction_id in row["jurisdiction_ids"]:
+            rows_by_jurisdiction.setdefault(jurisdiction_id, []).append(row)
 
     blockers: list[str] = []
     holds: list[dict[str, object]] = []
+    upcoming_reviews: list[dict[str, object]] = []
     changes: list[dict[str, object]] = []
     matched_keys: set[str] = set()
     desired_counts: Counter[str] = Counter()
@@ -399,7 +405,9 @@ def build_plan(
         if jurisdiction["unincorporated"] != key.endswith(" COUNTY"):
             blockers.append(f"{jurisdiction['name']} unincorporated flag disagrees")
             continue
-        targets = current_by_jurisdiction.get(jurisdiction["record_id"], [])
+        jurisdiction_id = jurisdiction["record_id"]
+        rows = rows_by_jurisdiction.get(jurisdiction_id, [])
+        targets = [row for row in rows if row["current"]]
         if len(targets) != 1:
             holds.append(
                 {
@@ -409,6 +417,18 @@ def build_plan(
             )
             continue
         target = targets[0]
+        if key in adopted_review_required and (
+            source["record_type"] != "Adopted"
+            or source["review_status"] not in values
+            or not source["reviewed_date"]
+        ):
+            holds.append(
+                {
+                    "jurisdiction": jurisdiction["name"],
+                    "reason": "Awaiting HCD review of the adopted housing element",
+                }
+            )
+            continue
         status = source["compliance_status"]
         if not status:
             holds.append(
@@ -416,6 +436,24 @@ def build_plan(
             )
             continue
         if target["cycle"] != source["cycle"]:
+            matching_rows = [row for row in rows if row["cycle"] == source["cycle"]]
+            if (
+                target["cycle"] == "6th"
+                and source["cycle"] == "7th"
+                and source["record_type"] == "Initial Draft"
+                and len(matching_rows) == 1
+                and matching_rows[0]["jurisdiction_ids"] == [jurisdiction_id]
+            ):
+                upcoming_reviews.append(
+                    {
+                        "jurisdiction": jurisdiction["name"],
+                        "current_cycle": target["cycle"],
+                        "review_cycle": source["cycle"],
+                        "review_status": source["review_status"],
+                        "review_date": source["reviewed_date"],
+                    }
+                )
+                continue
             holds.append(
                 {
                     "jurisdiction": jurisdiction["name"],
@@ -501,6 +539,7 @@ def build_plan(
         "blockers": blockers,
         "apply_eligible": not blockers,
         "holds": holds,
+        "upcoming_reviews": upcoming_reviews,
         "changes": changes,
     }
     plan["plan_sha256"] = canonical_sha256(
@@ -561,6 +600,7 @@ def summarize_plan(plan: Mapping[str, object]) -> dict[str, object]:
         "apply_eligible",
         "blockers",
         "holds",
+        "upcoming_reviews",
         "plan_sha256",
     )
     summary = {key: plan[key] for key in keys}

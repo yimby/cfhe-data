@@ -251,7 +251,10 @@ def test_pending_jurisdiction_is_held_only_during_initial_review() -> None:
         "review_status": "In Review",
         "reviewed_date": None,
     }
-    plan = _plan(rows=rows)
+    config = {**CONFIG, "pending_new_jurisdictions": ["Mountain House"]}
+    plan = build_plan(
+        source_rows=rows, source_manifest={}, snapshot=_snapshot(), config=config
+    )
     assert plan["apply_eligible"] is True
     assert plan["matched_count"] == 4
     assert plan["holds"][-1]["jurisdiction"] == "MOUNTAIN HOUSE"
@@ -259,9 +262,69 @@ def test_pending_jurisdiction_is_held_only_during_initial_review() -> None:
     assert plan["changes"] == _plan()["changes"]
 
     rows["MOUNTAIN HOUSE"]["reviewed_date"] = "2026-11-30"
-    plan = _plan(rows=rows)
+    plan = build_plan(
+        source_rows=rows, source_manifest={}, snapshot=_snapshot(), config=config
+    )
     assert plan["apply_eligible"] is False
     assert "HCD jurisdiction MOUNTAIN HOUSE is not in Airtable" in plan["blockers"]
+
+
+def test_new_current_jurisdiction_waits_for_review_of_adopted_element() -> None:
+    rows = _rows()
+    rows["MOUNTAIN HOUSE"] = {
+        **rows.pop("SAN JOSE"),
+        "jurisdiction": "MOUNTAIN HOUSE",
+        "record_type": "Initial Draft",
+        "review_status": "In Review",
+        "reviewed_date": None,
+    }
+    snapshot = _snapshot({"recR1": {RF["he_compliance"]: None}})
+    snapshot["jurisdictions"][0]["name"] = "Mountain House"
+    plan = _plan(snapshot, rows)
+    assert plan["apply_eligible"]
+    assert {
+        "jurisdiction": "Mountain House",
+        "reason": ("Awaiting HCD review of the adopted housing element"),
+    } in plan["holds"]
+    assert "Mountain House" not in {row["jurisdiction"] for row in plan["changes"]}
+
+    rows["MOUNTAIN HOUSE"].update(
+        record_type="Adopted", review_status="In", reviewed_date="2027-01-01"
+    )
+    plan = _plan(snapshot, rows)
+    assert "Mountain House" in {row["jurisdiction"] for row in plan["changes"]}
+
+
+def test_initial_draft_for_staged_cycle_leaves_current_row_untouched() -> None:
+    rows = _rows()
+    rows["SAN JOSE"].update(cycle="7th", record_type="Initial Draft")
+    snapshot = _snapshot(
+        {
+            "recR1next": {
+                RF["jurisdiction_link"]: ["recJ1"],
+                RF["current"]: 0,
+                RF["cycle"]: ["7th"],
+            }
+        }
+    )
+    plan = _plan(snapshot, rows)
+    assert plan["upcoming_reviews"] == [
+        {
+            "jurisdiction": "San José",
+            "current_cycle": "6th",
+            "review_cycle": "7th",
+            "review_status": "In",
+            "review_date": "2026-03-23",
+        }
+    ]
+    assert "San José" not in {change["jurisdiction"] for change in plan["changes"]}
+
+    rows["SAN JOSE"]["record_type"] = "Adopted"
+    plan = _plan(snapshot, rows)
+    assert plan["upcoming_reviews"] == []
+    assert "Airtable current cycle 6th but HCD reports 7th" in {
+        hold["reason"] for hold in plan["holds"]
+    }
 
 
 def test_record_updates_are_conditional_on_reviewed_values() -> None:

@@ -40,6 +40,7 @@ LIVE_CONFIG = json.loads(
     (ROOT / "config/airtable_series_sync.json").read_text(encoding="utf-8")
 )
 CONFIG = copy.deepcopy(LIVE_CONFIG)
+CONFIG["excluded_jurisdictions"] = ["Sitekick City"]
 CONFIG["expected_jurisdiction_count"] = 2
 CONFIG["jurisdiction_field_options_sha256"] = {
     name: canonical_sha256(None) for name in CONFIG["jurisdiction_fields"]
@@ -180,7 +181,7 @@ def _plan(records: list[tuple[str, dict]], series: dict | None = None, **kw) -> 
 def test_live_config_maps_every_series_field() -> None:
     config = normalize_config(LIVE_CONFIG)
     assert set(config["series_fields"]) == set(SERIES_FIELD_NAMES)
-    assert config["excluded_jurisdictions"] == ["Sitekick City"]
+    assert config["excluded_jurisdictions"] == ["Mountain House", "Sitekick City"]
     assert "jurisdiction_key" not in SERIES_FIELD_NAMES
 
 
