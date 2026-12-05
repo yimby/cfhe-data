@@ -17,18 +17,18 @@
     "dedupe_profile": "audited-apr-snapshots-v4",
     "entitlement_removed_row_count": 7880,
     "entitlement_removed_units": 28867,
-    "entitlement_retained_row_count": 71219,
-    "entitlement_selected_row_count": 79099,
-    "entitlement_selected_units": 499065,
+    "entitlement_retained_row_count": 71227,
+    "entitlement_selected_row_count": 79107,
+    "entitlement_selected_units": 506059,
     "jurisdiction_count": 539,
-    "last_updated": "2026-11-27",
+    "last_updated": "2026-12-04",
     "provisional": false,
-    "removed_row_count": 33556,
-    "removed_units": 63178,
-    "retained_row_count": 277982,
-    "selected_row_count": 311538,
-    "selected_units": 557608,
-    "source_manifest_sha256": "7804171c845fbc10841f4c67c3405b52182bcbffa620860f8c58353d012baff1",
+    "removed_row_count": 33557,
+    "removed_units": 63182,
+    "retained_row_count": 278142,
+    "selected_row_count": 311699,
+    "selected_units": 557773,
+    "source_manifest_sha256": "32092d1664d29251855dd33b6e2765de48c14b4fe4a910e600fe26b52fb558be",
     "undated_entitlements": 0,
     "undated_permits": 46
   },
@@ -151,20 +151,20 @@
     "very_low": 2566
   },
   "retained_categories": {
-    "above_moderate": 322122,
+    "above_moderate": 328854,
     "acutely_low": 499,
     "extremely_low": 3788,
-    "low": 77583,
-    "moderate": 38383,
-    "very_low": 27823
+    "low": 77580,
+    "moderate": 38571,
+    "very_low": 27900
   },
   "selected_categories": {
-    "above_moderate": 341761,
+    "above_moderate": 348493,
     "acutely_low": 499,
     "extremely_low": 3788,
-    "low": 82268,
-    "moderate": 40360,
-    "very_low": 30389
+    "low": 82265,
+    "moderate": 40548,
+    "very_low": 30466
   },
   "selection": {
     "max_report_year": 2025,
@@ -207,7 +207,6 @@
       "LEMOORE",
       "LOS BANOS",
       "LOYALTON",
-      "MADERA",
       "MADERA COUNTY",
       "MARIPOSA COUNTY",
       "MODOC COUNTY",
@@ -251,10 +250,10 @@
     ],
     "raw_jurisdiction_count": 534,
     "raw_jurisdictions_without_planning_period": [],
-    "raw_row_count": 928175,
+    "raw_row_count": 928492,
     "reported_total_mismatch_rows": 0,
     "reported_total_net_difference": 0,
-    "selected_row_count": 79099
+    "selected_row_count": 79107
   },
   "source_columns": {
     "categories": {
