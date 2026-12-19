@@ -15,20 +15,20 @@
     },
     "cycle_policy_sha256": "b953a0634424c4944dea09a99254a28f9db8f11524eddadb1954905e15d9fd7f",
     "dedupe_profile": "audited-apr-snapshots-v4",
-    "entitlement_removed_row_count": 7881,
-    "entitlement_removed_units": 28868,
-    "entitlement_retained_row_count": 71245,
-    "entitlement_selected_row_count": 79126,
-    "entitlement_selected_units": 505574,
+    "entitlement_removed_row_count": 7888,
+    "entitlement_removed_units": 28875,
+    "entitlement_retained_row_count": 71415,
+    "entitlement_selected_row_count": 79303,
+    "entitlement_selected_units": 506017,
     "jurisdiction_count": 539,
-    "last_updated": "2026-12-11",
+    "last_updated": "2026-12-18",
     "provisional": false,
-    "removed_row_count": 33559,
-    "removed_units": 63184,
-    "retained_row_count": 278227,
-    "selected_row_count": 311786,
-    "selected_units": 558008,
-    "source_manifest_sha256": "cdd8b09b32abe2930cb18d4c40ee679ed31fa9b23e9bcdc30caec6bf84908565",
+    "removed_row_count": 33671,
+    "removed_units": 63375,
+    "retained_row_count": 278771,
+    "selected_row_count": 312442,
+    "selected_units": 558826,
+    "source_manifest_sha256": "9756cce37b71e4d8a070d38aed6f51e392703a1dbf875f07ada0d3c5b094e16a",
     "undated_entitlements": 0,
     "undated_permits": 46
   },
@@ -62,12 +62,12 @@
         "above_moderate": 16275,
         "acutely_low": 0,
         "extremely_low": 0,
-        "low": 4277,
-        "moderate": 1818,
+        "low": 4282,
+        "moderate": 1820,
         "very_low": 2006
       },
-      "rows": 6629,
-      "units": 24376
+      "rows": 6636,
+      "units": 24383
     },
     "strong_reliable_snapshot": {
       "categories": {
@@ -146,25 +146,25 @@
     "above_moderate": 19639,
     "acutely_low": 0,
     "extremely_low": 0,
-    "low": 4685,
-    "moderate": 1978,
+    "low": 4690,
+    "moderate": 1980,
     "very_low": 2566
   },
   "retained_categories": {
-    "above_moderate": 328431,
+    "above_moderate": 328576,
     "acutely_low": 499,
     "extremely_low": 3792,
-    "low": 77552,
-    "moderate": 38584,
-    "very_low": 27848
+    "low": 77755,
+    "moderate": 38588,
+    "very_low": 27932
   },
   "selected_categories": {
-    "above_moderate": 348070,
+    "above_moderate": 348215,
     "acutely_low": 499,
     "extremely_low": 3792,
-    "low": 82237,
-    "moderate": 40562,
-    "very_low": 30414
+    "low": 82445,
+    "moderate": 40568,
+    "very_low": 30498
   },
   "selection": {
     "max_report_year": 2025,
@@ -194,7 +194,6 @@
       "GUSTINE",
       "HANFORD",
       "HIDDEN HILLS",
-      "HUGHSON",
       "HUNTINGTON BEACH",
       "INDIAN WELLS",
       "INDUSTRY",
@@ -250,10 +249,10 @@
     ],
     "raw_jurisdiction_count": 534,
     "raw_jurisdictions_without_planning_period": [],
-    "raw_row_count": 928878,
+    "raw_row_count": 930159,
     "reported_total_mismatch_rows": 0,
     "reported_total_net_difference": 0,
-    "selected_row_count": 79126
+    "selected_row_count": 79303
   },
   "source_columns": {
     "categories": {
