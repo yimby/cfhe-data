@@ -2,11 +2,11 @@
   "manifest_version": 1,
   "sources": {
     "rhna_progress_6": {
-      "bytes": 47567,
-      "catalog_advertised_size": 47567,
-      "catalog_hash": "c684f3e92706bc8d9d4496dd6722b68b83f4b428df5e870568f1851ddd886ed3",
+      "bytes": 47568,
+      "catalog_advertised_size": 47568,
+      "catalog_hash": "4cd39a0538a3c77f79cd1de5dbb63851faed68b16d9ce1a287d8980d79b45d5f",
       "catalog_hash_match": null,
-      "catalog_last_modified": "2026-12-11T16:55:24.040536",
+      "catalog_last_modified": "2026-12-18T17:04:28.055004",
       "configured_url": "https://data.ca.gov/dataset/ff082e96-72f7-4443-9747-8b8dadc15671/resource/1e80a9cf-724c-432d-8374-e9708a6a92dc/download/rhna_progress_6.csv",
       "content_type": "text/csv",
       "datastore_field_ids": [
@@ -44,23 +44,23 @@
         "ABOVE MOD %"
       ],
       "datastore_total": 539,
-      "etag": "\"e2051784331cd13c9f50d3cb8bca1c0b\"",
-      "last_modified": "Fri, 11 Dec 2026 16:55:24 GMT",
-      "md5": "e2051784331cd13c9f50d3cb8bca1c0b",
+      "etag": "\"a96f46f80c6cafdfe58127d972fb3874\"",
+      "last_modified": "Fri, 18 Dec 2026 17:04:28 GMT",
+      "md5": "a96f46f80c6cafdfe58127d972fb3874",
       "name": "rhna_progress_6",
-      "raw_filename": "rhna_progress_6-b325911e50b9a210.csv",
+      "raw_filename": "rhna_progress_6-c87ae87a609250f5.csv",
       "resolved_url": "https://83025b28472d6aa2bf5ae59f3724aa78.us.r2.cloudflarestorage.com/ckan-cdt-prod/ckan-cdt-prod/resources/1e80a9cf-724c-432d-8374-e9708a6a92dc/rhna_progress_6.csv?response-content-disposition=attachment%3B%20filename%3Drhna_progress_6.csv",
       "resource_id": "1e80a9cf-724c-432d-8374-e9708a6a92dc",
-      "retrieved_at": "2026-12-12T15:39:57+00:00",
-      "sha256": "b325911e50b9a21076339c094f7ea66fee236356ed6feacdb740c4a95499be4c",
+      "retrieved_at": "2026-12-19T15:40:14+00:00",
+      "sha256": "c87ae87a609250f50bea877c042cf643bd1e7540c1e5db68d06503c3562bc581",
       "transport": "uploaded_csv"
     },
     "table_a2": {
-      "bytes": 296102860,
-      "catalog_advertised_size": 296102860,
-      "catalog_hash": "3a4481bb449f403539aad5c7fe9adb81dc24079674e2c51111051fc7583d3775",
+      "bytes": 296644712,
+      "catalog_advertised_size": 296644712,
+      "catalog_hash": "ef70bb6988bb6ce95981f4eb60f657fb7231cff8493ae2a65a801ac9fb727bed",
       "catalog_hash_match": null,
-      "catalog_last_modified": "2026-12-11T16:54:13.828232",
+      "catalog_last_modified": "2026-12-18T17:03:16.233857",
       "configured_url": "https://data.ca.gov/dataset/81b0841f-2802-403e-b48e-2ef4b751f77c/resource/fe505d9b-8c36-42ba-ba30-08bc4f34e022/download/tablea2.csv",
       "content_type": "text/csv",
       "datastore_field_ids": [
@@ -205,16 +205,16 @@
         "STD_ADDRESS",
         "SCORE"
       ],
-      "datastore_total": 928878,
-      "etag": "\"108f8de91e62abd900558171be8652ef\"",
-      "last_modified": "Fri, 11 Dec 2026 16:54:28 GMT",
-      "md5": "108f8de91e62abd900558171be8652ef",
+      "datastore_total": 930159,
+      "etag": "\"639391f049fbeee75c96b6443d96f7bd\"",
+      "last_modified": "Fri, 18 Dec 2026 17:03:26 GMT",
+      "md5": "639391f049fbeee75c96b6443d96f7bd",
       "name": "table_a2",
-      "raw_filename": "table_a2-9de50678d040b13a.csv",
+      "raw_filename": "table_a2-a5ae0f95d172def0.csv",
       "resolved_url": "https://83025b28472d6aa2bf5ae59f3724aa78.us.r2.cloudflarestorage.com/ckan-cdt-prod/ckan-cdt-prod/resources/fe505d9b-8c36-42ba-ba30-08bc4f34e022/tablea2.csv?response-content-disposition=attachment%3B%20filename%3Dtablea2.csv",
       "resource_id": "fe505d9b-8c36-42ba-ba30-08bc4f34e022",
-      "retrieved_at": "2026-12-12T15:39:58+00:00",
-      "sha256": "9de50678d040b13af99a4bcd6ab02943a8b33ebc0b2173a1140adfc27e742c84",
+      "retrieved_at": "2026-12-19T15:40:17+00:00",
+      "sha256": "a5ae0f95d172def053a6b66a044f5385c234d1ca2b0ba621ae08c4a737c7d2e7",
       "transport": "uploaded_csv"
     }
   }
