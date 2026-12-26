@@ -17,18 +17,18 @@
     "dedupe_profile": "audited-apr-snapshots-v4",
     "entitlement_removed_row_count": 7888,
     "entitlement_removed_units": 28875,
-    "entitlement_retained_row_count": 71415,
-    "entitlement_selected_row_count": 79303,
-    "entitlement_selected_units": 506017,
+    "entitlement_retained_row_count": 71513,
+    "entitlement_selected_row_count": 79401,
+    "entitlement_selected_units": 506917,
     "jurisdiction_count": 539,
-    "last_updated": "2026-12-18",
+    "last_updated": "2026-12-25",
     "provisional": false,
     "removed_row_count": 33671,
     "removed_units": 63375,
-    "retained_row_count": 278771,
-    "selected_row_count": 312442,
-    "selected_units": 558826,
-    "source_manifest_sha256": "9756cce37b71e4d8a070d38aed6f51e392703a1dbf875f07ada0d3c5b094e16a",
+    "retained_row_count": 278903,
+    "selected_row_count": 312574,
+    "selected_units": 559217,
+    "source_manifest_sha256": "02bea3afa19cb25a801fbf29d7d744490d222f4b9339774beaa20dc030f0d3f8",
     "undated_entitlements": 0,
     "undated_permits": 46
   },
@@ -151,20 +151,20 @@
     "very_low": 2566
   },
   "retained_categories": {
-    "above_moderate": 328576,
+    "above_moderate": 329224,
     "acutely_low": 499,
-    "extremely_low": 3792,
-    "low": 77755,
+    "extremely_low": 3799,
+    "low": 77922,
     "moderate": 38588,
-    "very_low": 27932
+    "very_low": 28010
   },
   "selected_categories": {
-    "above_moderate": 348215,
+    "above_moderate": 348863,
     "acutely_low": 499,
-    "extremely_low": 3792,
-    "low": 82445,
+    "extremely_low": 3799,
+    "low": 82612,
     "moderate": 40568,
-    "very_low": 30498
+    "very_low": 30576
   },
   "selection": {
     "max_report_year": 2025,
@@ -249,10 +249,10 @@
     ],
     "raw_jurisdiction_count": 534,
     "raw_jurisdictions_without_planning_period": [],
-    "raw_row_count": 930159,
+    "raw_row_count": 930369,
     "reported_total_mismatch_rows": 0,
     "reported_total_net_difference": 0,
-    "selected_row_count": 79303
+    "selected_row_count": 79401
   },
   "source_columns": {
     "categories": {
