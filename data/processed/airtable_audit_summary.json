@@ -15,14 +15,14 @@
     "cycle_policy_sha256": "b953a0634424c4944dea09a99254a28f9db8f11524eddadb1954905e15d9fd7f",
     "dedupe_profile": "audited-apr-snapshots-v4",
     "jurisdiction_count": 539,
-    "last_updated": "2026-12-25",
+    "last_updated": "2027-01-01",
     "provisional": false,
-    "removed_row_count": 33671,
-    "removed_units": 63375,
-    "retained_row_count": 278903,
-    "selected_row_count": 312574,
-    "selected_units": 559217,
-    "source_manifest_sha256": "02bea3afa19cb25a801fbf29d7d744490d222f4b9339774beaa20dc030f0d3f8",
+    "removed_row_count": 33737,
+    "removed_units": 63441,
+    "retained_row_count": 279034,
+    "selected_row_count": 312771,
+    "selected_units": 559416,
+    "source_manifest_sha256": "f6d1247aac483dc9ba0d25accdadda1d70b769fa33447bfee31e41ee6cde0040",
     "undated_permits": 46
   },
   "removed_by_rule": {
@@ -52,15 +52,15 @@
     },
     "strong_linked_snapshot": {
       "categories": {
-        "above_moderate": 38875,
+        "above_moderate": 38920,
         "acutely_low": 0,
         "extremely_low": 377,
-        "low": 6323,
-        "moderate": 4345,
-        "very_low": 4967
+        "low": 6325,
+        "moderate": 4364,
+        "very_low": 4968
       },
-      "rows": 29060,
-      "units": 54887
+      "rows": 29127,
+      "units": 54954
     },
     "strong_reliable_snapshot": {
       "categories": {
@@ -68,11 +68,11 @@
         "acutely_low": 0,
         "extremely_low": 0,
         "low": 215,
-        "moderate": 316,
+        "moderate": 315,
         "very_low": 280
       },
-      "rows": 559,
-      "units": 1583
+      "rows": 558,
+      "units": 1582
     },
     "strong_reused_id_exception": {
       "categories": {
@@ -160,28 +160,28 @@
     }
   },
   "removed_categories": {
-    "above_moderate": 44908,
+    "above_moderate": 44953,
     "acutely_low": 0,
     "extremely_low": 422,
-    "low": 7111,
-    "moderate": 5374,
-    "very_low": 5560
+    "low": 7113,
+    "moderate": 5392,
+    "very_low": 5561
   },
   "retained_categories": {
-    "above_moderate": 353700,
+    "above_moderate": 353793,
     "acutely_low": 505,
     "extremely_low": 4718,
-    "low": 59620,
-    "moderate": 41983,
-    "very_low": 35316
+    "low": 59624,
+    "moderate": 42018,
+    "very_low": 35317
   },
   "selected_categories": {
-    "above_moderate": 398608,
+    "above_moderate": 398746,
     "acutely_low": 505,
     "extremely_low": 5140,
-    "low": 66731,
-    "moderate": 47357,
-    "very_low": 40876
+    "low": 66737,
+    "moderate": 47410,
+    "very_low": 40878
   },
   "selection": {
     "max_report_year": 2025,
@@ -207,9 +207,9 @@
     ],
     "raw_jurisdiction_count": 534,
     "raw_jurisdictions_without_planning_period": [],
-    "raw_row_count": 930369,
+    "raw_row_count": 930812,
     "reported_total_mismatch_rows": 0,
     "reported_total_net_difference": 0,
-    "selected_row_count": 312574
+    "selected_row_count": 312771
   }
 }
